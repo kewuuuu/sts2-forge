@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Sts2Forge.Combat;
@@ -13,6 +14,15 @@ public sealed class ForgeMiraclePower : PowerModel
 {
 	public override PowerType Type => PowerType.Buff;
 	public override PowerStackType StackType => PowerStackType.Counter;
+
+	/// <summary>
+	/// Never read or written: cards keep their level in SerializableCard.Props, but the network
+	/// checksum can only serialize that entry because ModelIdSerializationCache mints a net ID for
+	/// every [SavedProperty] name it can see on a registered model. This one exists to register the
+	/// name "forge_level".
+	/// </summary>
+	[SavedProperty]
+	private int forge_level { get; set; }
 
 	internal static bool Protects(Creature creature) => creature.IsPlayer && creature.GetPowerAmount<ForgeMiraclePower>() > 0;
 

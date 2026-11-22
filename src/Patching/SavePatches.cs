@@ -4,6 +4,7 @@ using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using Sts2Forge.Core;
 
@@ -35,6 +36,32 @@ internal static class SavePatches
 		}
 		harmony.Patch(target, postfix: new HarmonyMethod(typeof(SavePatches), nameof(FromSerializablePostfix)));
 		return true;
+	}
+
+	internal static bool RegisterSerializationCache(Harmony harmony)
+	{
+		MethodInfo? target = AccessTools.Method(typeof(ModelIdSerializationCache), nameof(ModelIdSerializationCache.Init));
+		if (target == null)
+		{
+			return false;
+		}
+		harmony.Patch(target, postfix: new HarmonyMethod(typeof(SavePatches), nameof(InitPostfix)));
+		return true;
+	}
+
+	private static void InitPostfix()
+	{
+		try
+		{
+			int netId = ModelIdSerializationCache.GetNetIdForPropertyName(ForgeLevels.SaveKey);
+			Log.Info(Sts2ForgeMod.LogPrefix + "net id for " + ForgeLevels.SaveKey + ": " + netId
+				+ " (properties " + (ModelIdSerializationCache.MaxPropertyId + 1) + ")");
+		}
+		catch (Exception e)
+		{
+			Log.Error(Sts2ForgeMod.LogPrefix + "no net id for " + ForgeLevels.SaveKey
+				+ "; every combat checksum will fail: " + e.Message);
+		}
 	}
 
 	private static void ToSerializablePostfix(CardModel __instance, SerializableCard __result)

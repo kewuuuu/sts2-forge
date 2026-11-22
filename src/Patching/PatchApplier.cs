@@ -35,6 +35,7 @@ internal static class PatchApplier
 			("Hook.ModifyCardPlayCount", () => CombatPatches.RegisterModifyCardPlayCount(harmony)),
 			("CardModel.GetDescriptionForPile", () => CardTextPatches.RegisterDescription(harmony)),
 			("CardModel.HoverTips", () => CardTextPatches.RegisterHoverTips(harmony)),
+			("ModelIdSerializationCache.Init", () => SavePatches.RegisterSerializationCache(harmony)),
 			("CardModel.ToSerializable", () => SavePatches.RegisterToSerializable(harmony)),
 			("CardModel.FromSerializable", () => SavePatches.RegisterFromSerializable(harmony)),
 			("LocManager.Initialize", () => LocPatches.RegisterInitialize(harmony))
