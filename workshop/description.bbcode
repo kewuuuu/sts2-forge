@@ -1,5 +1,7 @@
 [h1]强化 · Forge[/h1]
-[b]模组版本 0.3.0 · 游戏版本 v0.113.1 · 前置：无（RitsuLib 只用于设置界面，可不装）[/b]
+[b]模组版本 0.3.1 · 游戏版本 v0.113.1 · 前置：无（RitsuLib 只用于设置界面，可不装）[/b]
+
+[b]+3靠努力，+4靠运气，+5是奇迹[/b]
 
 [h2]这是什么[/h2]
 火堆（Rest Site）多出一个选项「强化」：把牌组里多余的[b]同名牌[/b]当材料，赌一次成功率，成功就让目标牌的强化等级 +1，失败退回一级。给核心牌叠等级、消耗复制牌的第二条成长路线，不占卡位、不影响原版火堆的其他选项。
@@ -24,8 +26,11 @@
 [h2]已知限制[/h2]
 [list][*]+2 的伤害/格挡走游戏的两个全局钩子，第三方模组若绕过钩子读数值会看不到这 +3。[*]+4 的「再打一次」直接乘打出次数，与重放叠加。[*][b]consume_rest_action=false[/b] 时「已强化」计数只在内存里，中途存读档可以再强化一次。[*]多人两端同时强化的极端时序未实测。[/list]
 
+[h2]0.3.1 更新[/h2]
+[list][*]修复「锻造成功后一进战斗就卡死、动不了也不能自动出牌」：锻造等级存在卡牌的存档属性 forge_level 上，但联机校验和需要这个属性名有网络 ID，之前没注册，每次开战生成校验和就抛异常把回合循环打死。现在已注册；旧存档里带等级的牌照常读取。[*]联机两端需同为 0.3.1（属性表变化会改校验和哈希）。[/list]
+
 [h2]0.3.0 更新[/h2]
 [list][*]修复强化页面空白（布局把内容挤出画面）。[*]修复遗物栏与悬浮提示被强化界面压住。[*]修复火堆选项行挤进第 4 个选项时被右边缘裁掉。[/list]
 
 [h1]English[/h1]
-[b]Forge[/b] adds a Rest Site option: spend matching copies of a card as fuel to gamble on raising its upgrade level by one; failure lowers it by one. Levels 0–5 stack: 3 Block on play (+1), +3 damage / +3 Block and playable curses (+2), +1 Energy (+3), play the card an extra time (+4), 1 stack of Miracle (+5). Materials are never refunded. Config lives in [code]mods/config/sts2-forge.cfg[/code] (JSON), frozen at run start, host-controlled in co-op. Version 0.3.0 fixes the blank Forge screen, the relic/tooltip layering, and a clipped fourth Rest Site option.
+[b]Forge[/b] adds a Rest Site option: spend matching copies of a card as fuel to gamble on raising its upgrade level by one; failure lowers it by one. Levels 0–5 stack: 3 Block on play (+1), +3 damage / +3 Block and playable curses (+2), +1 Energy (+3), play the card an extra time (+4), 1 stack of Miracle (+5). Materials are never refunded. Config lives in [code]mods/config/sts2-forge.cfg[/code] (JSON), frozen at run start, host-controlled in co-op. Version 0.3.1 fixes a hard lock: a forged card stores its level in a card save property (forge_level) that had no network ID, so every combat start threw while generating the checksum and killed the turn loop. Version 0.3.0 fixed the blank Forge screen, the relic/tooltip layering, and a clipped fourth Rest Site option.
