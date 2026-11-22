@@ -6,3 +6,4 @@ _tmp/
 .vs/
 *.suo
 steam_appid.txt
+release/

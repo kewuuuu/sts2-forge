@@ -28,3 +28,12 @@
 - 0.2.0 火堆点强化空白：根因为进入等待前同步为每张候选牌实建 NCard（40 张=40 次）。改为下一帧按视口懒建、滚出用 QueueFreeSafely 归池，并加四行追踪日志。隔离 Godot 4.7.1 + 0.113.1 程序集 A/B：旧 DLL 40 次，新 DLL 0→1→2。Release 0 警告 0 错误，bin 与 dist 均为 d7f0b591…。待实机安装验证。
 
 - 修复版 d7f0b591… 已装入 mods/sts2-forge（与 dist 逐字节一致），无头 PASS，13/13 补丁挂载。待实机点「强化」确认选牌页正常出现。
+
+## 2026-11-23 0.3.0 发布到创意工坊
+
+- 修复强化页空白（FitHeader 按屏高比例留白）、遗物与悬浮提示被压住（删 ZIndex 200）、火堆第 4 个选项被右边缘裁掉（选项行等比缩放）。
+- 提交 `38229ef`，无头验收 13/13、exit=0；本地安装与 dist 逐字节一致。
+- 工坊条目：**3844297757**（public），https://steamcommunity.com/sharedfiles/filedetails/?id=3844297757
+- content = sts2-forge.dll 215552 B + sts2-forge.json 421 B（共 215973 B）；预览 assets/icons/workshop_preview.png 512×512 / 379059 B；文案 workshop/{title.txt,description.bbcode,changelog.txt}（正文 3730 UTF-8 字节）。
+- 上传工具 tools/WorkshopUploader 从 roaring 项目拷来后改三处硬编码：ModId、FindRepoRoot 的 csproj 名、默认预览图。
+- pack-workshop.ps1 不再把 assets/icons/*.png 塞进 content：图标是 DLL 内嵌资源，工坊内容只需 dll+json。

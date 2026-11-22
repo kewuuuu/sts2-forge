@@ -59,20 +59,6 @@ if ($manifest.id -ne $modId) {
 }
 Write-Host ("  manifest id=" + $manifest.id + " version=" + $manifest.version)
 
-$iconDir = Join-Path $root 'assets\icons'
-if (Test-Path -LiteralPath $iconDir) {
-    foreach ($file in Get-ChildItem -LiteralPath $iconDir -File -Filter *.png) {
-        $to = Join-Path $workshop $file.Name
-        Copy-Item -LiteralPath $file.FullName -Destination $to -Force
-        $length = (Get-Item -LiteralPath $to).Length
-        if ($length -ne $file.Length) {
-            throw ("copy mismatch: " + $to)
-        }
-
-        Write-Host ("  staged " + $file.Name + "  " + $length + " bytes")
-    }
-}
-
 $all = @(Get-ChildItem -LiteralPath $workshop -Recurse -File)
 $total = 0
 foreach ($file in $all) {

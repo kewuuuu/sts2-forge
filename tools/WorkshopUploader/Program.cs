@@ -16,7 +16,7 @@ namespace WorkshopUploader;
 internal static class Program
 {
     private const uint GameAppId = 2868840;
-    private const string ModId = "sts2-roaring-earring";
+    private const string ModId = "sts2-forge";
     private const long MinModDllBytes = 60000;
     private const int MaxTitleChars = 128;
     private const int MaxDescriptionChars = 8000;
@@ -301,7 +301,7 @@ internal static class Program
         DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory is not null)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "sts2-roaring-earring.csproj")))
+            if (File.Exists(Path.Combine(directory.FullName, "sts2-forge.csproj")))
             {
                 return directory.FullName;
             }
@@ -321,7 +321,7 @@ internal static class Program
 
         if (options.Preview.Length == 0)
         {
-            options.Preview = Path.Combine(repoRoot, "assets", "icons", "roaring_earring_big.png");
+            options.Preview = Path.Combine(repoRoot, "assets", "icons", "workshop_preview.png");
         }
 
         if (options.TitleFile.Length == 0)
